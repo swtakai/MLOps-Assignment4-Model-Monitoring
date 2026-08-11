@@ -1,0 +1,8 @@
+pandas==2.3.3
+numpy==2.3.3
+scikit-learn==1.7.2
+matplotlib==3.10.6
+joblib==1.5.2
+evidently==0.7.21
+jupyter==1.0.0
+notebook==7.3.2
