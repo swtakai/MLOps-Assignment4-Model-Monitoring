@@ -7804,7 +7804,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Assignment-%234">Assignment #4<a class="anchor-link" href="#Assignment-%234">¶</a></h1><p>Saya Takai</p>
 <p>ADSP 32021 IP01 Machine Learning Operations</p>
-<p>Github Link:</p>
+<p>Github Link: <a href="https://github.com/swtakai/MLOps-Assignment4-Model-Monitoring">https://github.com/swtakai/MLOps-Assignment4-Model-Monitoring</a></p>
 </div>
 </div>
 </div>
@@ -8032,7 +8032,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="Data-dictionary-summary-%E2%80%94-key-modeling-columns">Data dictionary summary — key modeling columns<a class="anchor-link" href="#Data-dictionary-summary-%E2%80%94-key-modeling-columns">¶</a></h4><table>
+<h4 id="Data-dictionary-summary:-key-modeling-columns">Data dictionary summary: key modeling columns<a class="anchor-link" href="#Data-dictionary-summary:-key-modeling-columns">¶</a></h4><table>
 <thead>
 <tr>
 <th>Column</th>
@@ -8049,12 +8049,12 @@ a.anchor-link {
 <tr>
 <td><code>avgAnnCount</code></td>
 <td>Mean annual reported cancer diagnoses</td>
-<td>Feature (possible leakage risk — see below)</td>
+<td>Feature (possible leakage risk see below)</td>
 </tr>
 <tr>
 <td><code>avgDeathsPerYear</code></td>
 <td>Mean annual reported cancer deaths</td>
-<td><strong>Exclude</strong> — deterministic leakage of the target</td>
+<td><strong>Exclude</strong>  deterministic leakage of the target</td>
 </tr>
 <tr>
 <td><code>incidenceRate</code></td>
@@ -8064,27 +8064,27 @@ a.anchor-link {
 <tr>
 <td><code>medIncome</code></td>
 <td>Median county income</td>
-<td>Feature — used in Scenario A perturbation</td>
+<td>Feature  used in Scenario A perturbation</td>
 </tr>
 <tr>
 <td><code>povertyPercent</code></td>
 <td>% of county in poverty</td>
-<td>Feature — used in Scenario B perturbation</td>
+<td>Feature  used in Scenario B perturbation</td>
 </tr>
 <tr>
 <td><code>AvgHouseholdSize</code></td>
 <td>Mean household size</td>
-<td>Feature — used in Scenario C perturbation</td>
+<td>Feature  used in Scenario C perturbation</td>
 </tr>
 <tr>
 <td><code>binnedInc</code></td>
 <td>Income binned by decile (string range)</td>
-<td><strong>Exclude</strong> — redundant with <code>medIncome</code></td>
+<td><strong>Exclude</strong>  redundant with <code>medIncome</code></td>
 </tr>
 <tr>
 <td><code>Geography</code></td>
 <td>County, State name</td>
-<td><strong>Exclude</strong> — high-cardinality identifier, not predictive</td>
+<td><strong>Exclude</strong> high-cardinality identifier, not predictive</td>
 </tr>
 <tr>
 <td><code>popEst2015</code>, demographic/education/insurance/race % columns</td>
@@ -8317,13 +8317,7 @@ Rows with AvgHouseholdSize &lt; 1: 61
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="Assumptions-and-columns-to-exclude">Assumptions and columns to exclude<a class="anchor-link" href="#Assumptions-and-columns-to-exclude">¶</a></h4><ul>
-<li>avgDeathsPerYear is excluded from features: it's mechanically related to the target (deaths per year vs. mean per-capita death rate) and would leak target information.</li>
-<li>Geography is excluded: unique per row, not usable as a numeric/categorical predictor without heavy encoding, and out of scope for this assignment.</li>
-<li>binnedInc is excluded: it's a discretized restatement of medIncome, which is already included as a continuous feature — keeping both is redundant and * binnedInc is a string range rather than a usable numeric.</li>
-<li>PctSomeCol18_24 will need a missing-value strategy given ~75% missingness (imputation vs. drop — decide in Task 2); the other two missing columns (PctEmployed16_Over, PctPrivateCoverageAlone) have low missingness and are reasonable candidates for simple imputation.</li>
-<li>The MedianAge and AvgHouseholdSize invalid values will need to be addressed in Task 2 preprocessing (e.g., capping/flagging outliers) — documenting them here satisfies the "identify obvious invalid values" requirement even though the fix happens later.</li>
-</ul>
+<h4 id="Assumptions-and-columns-to-exclude">Assumptions and columns to exclude<a class="anchor-link" href="#Assumptions-and-columns-to-exclude">¶</a></h4><p>avgDeathsPerYear, Geography, and binnedInc were dropped as leakage, an unusable identifier, and a redundant restatement of income. MedianAge and AvgHouseholdSize had implausible outliers, and PctSomeCol18_24 was too sparse to impute reliably.</p>
 </div>
 </div>
 </div>
@@ -8444,7 +8438,7 @@ Rows with AvgHouseholdSize &lt; 1: 61
 <li><strong>Reproducibility:</strong> trained on <code>X_train_scaled</code>/<code>y_train</code> from Task 2's fitted pipeline; the model is saved via <code>joblib</code> so it can be reloaded without retraining.</li>
 </ul>
 <h4 id="Assumptions-and-limitations">Assumptions and limitations<a class="anchor-link" href="#Assumptions-and-limitations">¶</a></h4><ul>
-<li>No hyperparameter tuning (e.g. grid search) was performed for this baseline — parameters were chosen as reasonable defaults. Tuning could be a future improvement noted in the discussion section.</li>
+<li>No hyperparameter tuning (e.g. grid search) was performed for this baseline. Parameters were chosen as reasonable defaults. Tuning could be a future improvement noted in the discussion section.</li>
 <li>Random Forest importances reflect predictive contribution on the training data and should be interpreted as relative feature usefulness, not causal effects.</li>
 </ul>
 </div>
@@ -8573,39 +8567,32 @@ Rows with AvgHouseholdSize &lt; 1: 61
 <li><strong>R² (coefficient of determination):</strong> proportion of variance in <code>TARGET_deathRate</code> explained by the model.</li>
 </ul>
 <p>Predicted-vs-actual and residual plots were generated to visually check for systematic bias or heteroscedasticity not captured by the summary metrics alone.</p>
-<h4 id="Results-and-interpretation">Results and interpretation<a class="anchor-link" href="#Results-and-interpretation">¶</a></h4><p><strong>Metrics (original test set):</strong></p>
-<table>
+<h4 id="Results-and-interpretation">Results and interpretation<a class="anchor-link" href="#Results-and-interpretation">¶</a></h4><table>
 <thead>
 <tr>
 <th>Metric</th>
 <th>Value</th>
-<th>Interpretation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>RMSE</td>
 <td>19.64</td>
-<td>Typical prediction error is ~19.6 deaths per 100k, with larger errors penalized more heavily</td>
 </tr>
 <tr>
 <td>MAE</td>
 <td>14.40</td>
-<td>On average, predictions are off by ~14.4 deaths per 100k</td>
 </tr>
 <tr>
 <td>R²</td>
 <td>0.529</td>
-<td>The model explains ~53% of the variance in county-level cancer mortality rate</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Predicted vs. Actual:</strong> Points cluster reasonably tightly around the 45-degree "perfect prediction" line in the mid-range of the target (roughly 150–200), indicating the model captures the central tendency well. At the extremes, the model underperforms: it tends to <strong>overpredict</strong> for counties with low actual mortality (bottom-left of the plot) and <strong>underpredict</strong> for counties with the highest actual mortality (bottom-right, e.g. the point near actual=290, predicted=160). This is a common pattern for tree-based ensemble models. They average across many trees and struggle to extrapolate to the tails of the target distribution.</p>
-<p><strong>Residuals:</strong> The residuals-vs-predicted plot shows points scattered fairly evenly around zero across the predicted range, with no strong funnel or curved pattern, suggesting the model isn't severely biased at any particular prediction level, though there's a mild spread increase in the low-to-mid predicted range. The residual distribution histogram is roughly bell-shaped and centered near zero, which is a good sign (errors aren't systematically skewed in one direction), but it has a slightly heavy tail, one residual near +135 and a few beyond ±50, reflecting the same extreme-value underprediction/overprediction seen in the predicted-vs-actual plot.</p>
-<p><strong>Interpretation:</strong> With an R² of 0.53, the baseline model captures roughly half the variance in cancer mortality using the available socioeconomic and demographic features, a reasonable but not strong fit. The remaining unexplained variance likely reflects factors not in this dataset (e.g. healthcare access quality, screening rates, local environmental exposures) as well as the model's known weakness at the tails of the distribution. This baseline is adequate for demonstrating the monitoring workflow in Tasks 5–8, though a production deployment would benefit from hyperparameter tuning or an alternative model family (e.g. Gradient Boosting) to improve tail performance.</p>
+<p>The model explains about half the variance in mortality rate (R² 0.53). Predictions cluster tightly around actual values in the mid-range, but the model overpredicts low-mortality counties and underpredicts high-mortality ones, a common limitation of tree ensembles at the tails of a distribution. Residuals are centered near zero with no strong bias pattern, though a few large outliers reflect the same tail weakness. Overall, this is a reasonable but not strong baseline; unexplained variance likely reflects factors outside the dataset (healthcare access, screening rates) as well as the model's tail performance.</p>
 <h4 id="Limitations">Limitations<a class="anchor-link" href="#Limitations">¶</a></h4><ul>
-<li>Metrics reflect performance on a single train/test split; a more robust estimate (e.g. k-fold cross-validation) would reduce variance in reported metrics but was out of scope for this baseline.</li>
-<li>The model was not tuned (Task 3), so reported performance is a baseline lower bound, not the ceiling of what a Random Forest could achieve on this data.</li>
+<li>Metrics reflect a single train/test split, not cross-validation.</li>
+<li>The model wasn't tuned, so this is a baseline lower bound, not a ceiling.</li>
 </ul>
 </div>
 </div>
@@ -8663,17 +8650,13 @@ Rows with AvgHouseholdSize &lt; 1: 61
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="5.-Evidently-AI-Monitoring-Setup">5. Evidently AI Monitoring Setup<a class="anchor-link" href="#5.-Evidently-AI-Monitoring-Setup">¶</a></h3><h4 id="Reference-dataset">Reference dataset<a class="anchor-link" href="#Reference-dataset">¶</a></h4><p>The <strong>training set</strong> (<code>X_train_scaled</code>, <code>y_train</code> from Task 2) was used as the reference dataset, with model predictions attached. Training data was chosen over holding out a separate reference set because it represents the distribution the model was actually fit on. Any drift measured against it directly reflects how far production/perturbed data has moved from what the model "learned."</p>
-<h4 id="Monitoring-checks-configured">Monitoring checks configured<a class="anchor-link" href="#Monitoring-checks-configured">¶</a></h4><p>Two Evidently presets were configured for every comparison in this assignment:</p>
+<h3 id="5.-Evidently-AI-Monitoring-Setup">5. Evidently AI Monitoring Setup<a class="anchor-link" href="#5.-Evidently-AI-Monitoring-Setup">¶</a></h3><h4 id="Reference-dataset">Reference dataset<a class="anchor-link" href="#Reference-dataset">¶</a></h4><p>The training set (<code>X_train_scaled</code>, <code>y_train</code>) was used as the reference dataset, since it represents the distribution the model was actually fit on. Drift measured against it reflects how far new data has moved from what the model learned.</p>
+<h4 id="Monitoring-checks-configured">Monitoring checks configured<a class="anchor-link" href="#Monitoring-checks-configured">¶</a></h4><p>Two presets were run together in a single <code>Report</code>, generating one HTML file per comparison:</p>
 <ul>
-<li><strong><code>DataDriftPreset()</code></strong>: compares the distribution of every numerical feature between the reference and current dataset, using an appropriate statistical test per column (e.g. Wasserstein distance / KS test for continuous features). This is directly relevant here because Scenarios A, A+B, and A+B+C (Tasks 6–8) are deliberate, known shifts in <code>medIncome</code>, <code>povertyPercent</code>, and <code>AvgHouseholdSize</code>. This preset should detect exactly those three columns drifting.</li>
-<li><strong><code>RegressionPreset()</code></strong>: reports RMSE, MAE, and other regression quality metrics for the current dataset, and (with <code>include_tests=True</code>) auto-generates pass/fail test conditions derived from the reference dataset's performance. This lets us verify not just <em>whether inputs changed</em> but <em>whether that change actually degraded model output</em>. The two are not guaranteed to move together.</li>
+<li><strong><code>DataDriftPreset()</code></strong>: flags distribution shift per feature (Wasserstein distance / KS test). Directly relevant here since Scenarios A/A+B/A+B+C are known shifts in <code>medIncome</code>, <code>povertyPercent</code>, and <code>AvgHouseholdSize</code>.</li>
+<li><strong><code>RegressionPreset()</code></strong>: reports RMSE/MAE/etc., with auto-generated pass/fail tests (<code>include_tests=True</code>) derived from the reference. This checks whether input drift actually degrades model output, since the two aren't guaranteed to move together.</li>
 </ul>
-<p>Both presets were run together in a single <code>Report</code> so drift and performance can be inspected side by side in one HTML file per scenario.</p>
-<h4 id="Why-these-checks,-not-others">Why these checks, not others<a class="anchor-link" href="#Why-these-checks,-not-others">¶</a></h4><ul>
-<li>Data quality checks (missing values, schema checks) were not included here since Task 1–2 already validated and cleaned the dataset, repeating them on already-clean data would add noise without insight.</li>
-<li>Target drift was folded into <code>RegressionPreset()</code> rather than run separately, since <code>y_test</code> (the ground truth) doesn't change across scenarios — only the input features and resulting predictions do.</li>
-</ul>
+<h4 id="Why-these-checks,-not-others">Why these checks, not others<a class="anchor-link" href="#Why-these-checks,-not-others">¶</a></h4><p>Data quality checks were skipped since Tasks 1–2 already cleaned the data. Target drift was folded into <code>RegressionPreset()</code> rather than run separately, since ground truth doesn't change across scenarios, only inputs and predictions do.</p>
 </div>
 </div>
 </div>
@@ -9663,7 +9646,7 @@ https://fb.me/react-async-component-lifecycle-hooks`)}if(typeof e.getDerivedStat
 &lt;/div&gt;
 &lt;div class="jp-InputArea jp-Cell-inputArea"&gt;&lt;div class="jp-InputPrompt jp-InputArea-prompt"&gt;
 &lt;/div&gt;&lt;div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput " data-mime-type="text/markdown"&gt;
-&lt;h3 id="6.-Modified-Test-Dataset-Creation"&gt;6. Modified Test Dataset Creation&lt;a class="anchor-link" href="#6.-Modified-Test-Dataset-Creation"&gt;&amp;#182;&lt;/a&gt;&lt;/h3&gt;&lt;h4 id="Why-perturbations-are-applied-to-raw,-not-scaled,-data"&gt;Why perturbations are applied to raw, not scaled, data&lt;a class="anchor-link" href="#Why-perturbations-are-applied-to-raw,-not-scaled,-data"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;The three scenarios are defined in real-world units (e.g. &amp;quot;decrease medIncome by 40,000&amp;quot;). Since &lt;code&gt;X_test_scaled&lt;/code&gt; from Task 2 is standardized (mean 0, unit variance), subtracting 40,000 from a z-score would not correspond to the intended real-world shift. Perturbations are therefore applied to the &lt;strong&gt;raw, cleaned, unscaled&lt;/strong&gt; test set (&lt;code&gt;X_test_raw&lt;/code&gt;), and the result is re-scaled using the &lt;strong&gt;same fitted imputer/scaler from training&lt;/strong&gt;, never refit on the perturbed data itself, which would mask the very drift the monitoring is meant to detect.&lt;/p&gt;
+&lt;h3 id="6.-Modified-Test-Dataset-Creation"&gt;6. Modified Test Dataset Creation&lt;a class="anchor-link" href="#6.-Modified-Test-Dataset-Creation"&gt;&amp;#182;&lt;/a&gt;&lt;/h3&gt;&lt;h4 id="Why-perturbations-are-applied-to-raw,-not-scaled,-data"&gt;Why perturbations are applied to raw, not scaled, data&lt;a class="anchor-link" href="#Why-perturbations-are-applied-to-raw,-not-scaled,-data"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Scenarios are defined in real-world units, but &lt;code&gt;X_test_scaled&lt;/code&gt; is standardized, subtracting 40,000 from a z-score wouldn't match the intended shift. Perturbations are applied to the raw, unscaled test set instead, then re-scaled using the same fitted imputer/scaler from training (never refit on perturbed data, which would mask the drift being tested).&lt;/p&gt;
 &lt;h4 id="Scenario-definitions"&gt;Scenario definitions&lt;a class="anchor-link" href="#Scenario-definitions"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -9686,7 +9669,7 @@ https://fb.me/react-async-component-lifecycle-hooks`)}if(typeof e.getDerivedStat
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;h4 id="Validation-approach"&gt;Validation approach&lt;a class="anchor-link" href="#Validation-approach"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;For each scenario, the mean of every column is compared before and after perturbation. The intended columns are asserted to have changed by a nonzero amount; every other column is asserted to be unchanged (mean difference ≈ 0). This confirms the perturbation logic is scoped correctly before the scenarios are used for scoring (Task 7) and monitoring (Task 8).&lt;/p&gt;
+&lt;h4 id="Validation-approach"&gt;Validation approach&lt;a class="anchor-link" href="#Validation-approach"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Each scenario's column means are compared before and after perturbation, confirming the intended columns changed and all others stayed the same.&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
@@ -9925,9 +9908,8 @@ scenario_ABC:
 &lt;/div&gt;
 &lt;div class="jp-InputArea jp-Cell-inputArea"&gt;&lt;div class="jp-InputPrompt jp-InputArea-prompt"&gt;
 &lt;/div&gt;&lt;div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput " data-mime-type="text/markdown"&gt;
-&lt;h3 id="7.-Scenario-Based-Model-Scoring-and-Accuracy-Verification"&gt;7. Scenario-Based Model Scoring and Accuracy Verification&lt;a class="anchor-link" href="#7.-Scenario-Based-Model-Scoring-and-Accuracy-Verification"&gt;&amp;#182;&lt;/a&gt;&lt;/h3&gt;&lt;h4 id="Methodology"&gt;Methodology&lt;a class="anchor-link" href="#Methodology"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;The trained model was scored on the original test set and all three perturbed scenarios from Task 6, using the same &lt;code&gt;evaluate_model()&lt;/code&gt; function from Task 4 for consistency. Ground truth (&lt;code&gt;y_test&lt;/code&gt;) is identical across all four evaluations, only the input features differ, so any change in RMSE/MAE/R² directly reflects the model's sensitivity to the perturbed columns (&lt;code&gt;medIncome&lt;/code&gt;, &lt;code&gt;povertyPercent&lt;/code&gt;, &lt;code&gt;AvgHouseholdSize&lt;/code&gt;), not noise from a different target sample.&lt;/p&gt;
-&lt;h4 id="Results-and-comparison"&gt;Results and comparison&lt;a class="anchor-link" href="#Results-and-comparison"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;markdown&lt;/p&gt;
-&lt;h3 id="7.2-Results-and-comparison"&gt;7.2 Results and comparison&lt;a class="anchor-link" href="#7.2-Results-and-comparison"&gt;&amp;#182;&lt;/a&gt;&lt;/h3&gt;&lt;table&gt;
+&lt;h3 id="7.-Scenario-Based-Model-Scoring-and-Accuracy-Verification"&gt;7. Scenario-Based Model Scoring and Accuracy Verification&lt;a class="anchor-link" href="#7.-Scenario-Based-Model-Scoring-and-Accuracy-Verification"&gt;&amp;#182;&lt;/a&gt;&lt;/h3&gt;&lt;h4 id="Methodology"&gt;Methodology&lt;a class="anchor-link" href="#Methodology"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;The model was scored on the original test set and all three perturbed scenarios using the same &lt;code&gt;evaluate_model()&lt;/code&gt; function from Task 4. Ground truth is identical across all four evaluations, so any metric change reflects the model's sensitivity to the perturbed columns, not sample noise.&lt;/p&gt;
+&lt;h4 id="Results-and-comparison"&gt;Results and comparison&lt;a class="anchor-link" href="#Results-and-comparison"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
   &lt;th&gt;Dataset&lt;/th&gt;
@@ -9978,8 +9960,8 @@ scenario_ABC:
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;All three scenarios show clear performance degradation relative to the original test set. RMSE and MAE increase, R² decreases, consistent with the model relying meaningfully on &lt;code&gt;medIncome&lt;/code&gt;, &lt;code&gt;povertyPercent&lt;/code&gt;, and &lt;code&gt;AvgHouseholdSize&lt;/code&gt; as predictors. Notably, degradation is &lt;strong&gt;not strictly monotonic&lt;/strong&gt;: Scenario A+B (income + poverty perturbed) produced the &lt;em&gt;worst&lt;/em&gt; performance of the three, while Scenario A+B+C (adding the household size perturbation on top) actually &lt;strong&gt;partially recovered&lt;/strong&gt; — RMSE dropped back from 22.21 to 21.77, and R² improved slightly from 0.397 to 0.421.&lt;/p&gt;
-&lt;h4 id="Discussion"&gt;Discussion&lt;a class="anchor-link" href="#Discussion"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Model accuracy degraded across all three scenatios with Scenatio A+B showing the steepest drop and Scenario A+B+C partially recovering, indicating the degradation wasn't purely additive. This points to AvgHouseholdSize having less influence on predictions than income or poverty.&lt;/p&gt;
+&lt;p&gt;All three scenarios degraded performance relative to baseline, consistent with the model relying on these features as predictors. Degradation was not strictly monotonic: Scenario A+B was the worst-performing of the three, while A+B+C partially recovered.&lt;/p&gt;
+&lt;h4 id="Discussion"&gt;Discussion&lt;a class="anchor-link" href="#Discussion"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Scenario A+B showed the steepest drop; A+B+C's partial recovery indicates degradation wasn't purely additive, suggesting AvgHouseholdSize has less influence on predictions than income or poverty.&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
@@ -10105,7 +10087,7 @@ scenario_ABC:
 &lt;/div&gt;
 &lt;div class="jp-InputArea jp-Cell-inputArea"&gt;&lt;div class="jp-InputPrompt jp-InputArea-prompt"&gt;
 &lt;/div&gt;&lt;div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput " data-mime-type="text/markdown"&gt;
-&lt;h3 id="8.-Monitoring-Analysis-for-Input-and-Output-Changes"&gt;8. Monitoring Analysis for Input and Output Changes&lt;a class="anchor-link" href="#8.-Monitoring-Analysis-for-Input-and-Output-Changes"&gt;&amp;#182;&lt;/a&gt;&lt;/h3&gt;&lt;h4 id="Methodology"&gt;Methodology&lt;a class="anchor-link" href="#Methodology"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;The same Evidently monitoring setup from Task 5 (&lt;code&gt;DataDriftPreset&lt;/code&gt; + &lt;code&gt;RegressionPreset&lt;/code&gt;, compared against the training-data reference) was run against each of the three perturbed scenarios from Task 6. This reuses the identical &lt;code&gt;data_definition&lt;/code&gt; and &lt;code&gt;reference_dataset&lt;/code&gt; objects, so drift results across the original test set and all three scenarios are directly comparable. Any difference in detected drift reflects the perturbations themselves, not a change in methodology.&lt;/p&gt;
+&lt;h3 id="8.-Monitoring-Analysis-for-Input-and-Output-Changes"&gt;8. Monitoring Analysis for Input and Output Changes&lt;a class="anchor-link" href="#8.-Monitoring-Analysis-for-Input-and-Output-Changes"&gt;&amp;#182;&lt;/a&gt;&lt;/h3&gt;&lt;h4 id="Methodology"&gt;Methodology&lt;a class="anchor-link" href="#Methodology"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;The Task 5 monitoring setup (&lt;code&gt;DataDriftPreset&lt;/code&gt; + &lt;code&gt;RegressionPreset&lt;/code&gt;, training-data reference) was run against each of the three perturbed scenarios, using the same &lt;code&gt;data_definition&lt;/code&gt; and &lt;code&gt;reference_dataset&lt;/code&gt; so results are directly comparable across scenarios.&lt;/p&gt;
 &lt;h4 id="Results:-input-drift-detection"&gt;Results: input drift detection&lt;a class="anchor-link" href="#Results:-input-drift-detection"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -10119,34 +10101,33 @@ scenario_ABC:
 &lt;tbody&gt;
 &lt;tr&gt;
   &lt;td&gt;Scenario A&lt;/td&gt;
-  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (score 3.39)&lt;/td&gt;
-  &lt;td&gt;No (score 0.06)&lt;/td&gt;
-  &lt;td&gt;No (score 0.05)&lt;/td&gt;
-  &lt;td&gt;1 / 29 (3.45%)&lt;/td&gt;
+  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (3.39)&lt;/td&gt;
+  &lt;td&gt;No (0.06)&lt;/td&gt;
+  &lt;td&gt;No (0.05)&lt;/td&gt;
+  &lt;td&gt;1 / 29&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
   &lt;td&gt;Scenario A+B&lt;/td&gt;
-  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (score 3.39)&lt;/td&gt;
-  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (score 3.18)&lt;/td&gt;
-  &lt;td&gt;No (score 0.05)&lt;/td&gt;
-  &lt;td&gt;2 / 29 (6.9%)&lt;/td&gt;
+  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (3.39)&lt;/td&gt;
+  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (3.18)&lt;/td&gt;
+  &lt;td&gt;No (0.05)&lt;/td&gt;
+  &lt;td&gt;2 / 29&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
   &lt;td&gt;Scenario A+B+C&lt;/td&gt;
-  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (score 3.39)&lt;/td&gt;
-  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (score 3.18)&lt;/td&gt;
-  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (score 7.97)&lt;/td&gt;
-  &lt;td&gt;3 / 29 (10.3%)&lt;/td&gt;
+  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (3.39)&lt;/td&gt;
+  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (3.18)&lt;/td&gt;
+  &lt;td&gt;&lt;strong&gt;Yes&lt;/strong&gt; (7.97)&lt;/td&gt;
+  &lt;td&gt;3 / 29&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;All three targeted columns were correctly detected as drifted the moment they were perturbed, and only the perturbed columns, no other feature crossed the drift threshold in any scenario. Drift scores use Wasserstein distance (normalized), with a threshold of 0.10; the perturbed columns' scores (3.18–7.97) are dramatically above threshold, while unperturbed columns' scores (~0.05–0.06) sit well below it. Overall dataset-level drift (&amp;quot;Dataset Drift is NOT detected&amp;quot;) stayed below Evidently's 0.5 share-of-columns threshold in every scenario, since only 1–3 of 29 columns drifted, a reminder that dataset-level drift is a coarse signal that can miss a serious drift in a small number of &lt;em&gt;important&lt;/em&gt; features.&lt;/p&gt;
+&lt;p&gt;Each targeted column was correctly flagged the moment it was perturbed (Wasserstein distance, threshold 0.10), with no false positives elsewhere. Overall &amp;quot;Dataset Drift&amp;quot; stayed &amp;quot;not detected&amp;quot; in every scenario, since only 1–3 of 29 columns drifted, a reminder that dataset-level drift is a coarse signal that can miss important, concentrated drift.&lt;/p&gt;
 &lt;h4 id="Results:-output/prediction-drift-and-performance"&gt;Results: output/prediction drift and performance&lt;a class="anchor-link" href="#Results:-output/prediction-drift-and-performance"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
   &lt;th&gt;Scenario&lt;/th&gt;
   &lt;th&gt;RMSE (actual vs. expected)&lt;/th&gt;
-  &lt;th&gt;MAE (actual vs. expected)&lt;/th&gt;
   &lt;th&gt;R² (actual vs. expected)&lt;/th&gt;
   &lt;th&gt;Tests pass?&lt;/th&gt;
 &lt;/tr&gt;
@@ -10155,35 +10136,31 @@ scenario_ABC:
 &lt;tr&gt;
   &lt;td&gt;Original&lt;/td&gt;
   &lt;td&gt;19.64 vs. 12.54±1.25&lt;/td&gt;
-  &lt;td&gt;14.40 vs. 9.10±0.91&lt;/td&gt;
   &lt;td&gt;0.529 vs. 0.793±0.079&lt;/td&gt;
-  &lt;td&gt;Fail (all 4 tests)&lt;/td&gt;
+  &lt;td&gt;Fail&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
   &lt;td&gt;Scenario A&lt;/td&gt;
   &lt;td&gt;21.22 vs. 12.54±1.25&lt;/td&gt;
-  &lt;td&gt;16.03 vs. 9.10±0.91&lt;/td&gt;
   &lt;td&gt;0.450 vs. 0.793±0.079&lt;/td&gt;
-  &lt;td&gt;Fail (all 4 tests)&lt;/td&gt;
+  &lt;td&gt;Fail&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
   &lt;td&gt;Scenario A+B&lt;/td&gt;
   &lt;td&gt;22.21 vs. 12.54±1.25&lt;/td&gt;
-  &lt;td&gt;17.05 vs. 9.10±0.91&lt;/td&gt;
   &lt;td&gt;0.397 vs. 0.793±0.079&lt;/td&gt;
-  &lt;td&gt;Fail (all 4 tests)&lt;/td&gt;
+  &lt;td&gt;Fail&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
   &lt;td&gt;Scenario A+B+C&lt;/td&gt;
   &lt;td&gt;21.77 vs. 12.54±1.25&lt;/td&gt;
-  &lt;td&gt;16.65 vs. 9.10±0.91&lt;/td&gt;
   &lt;td&gt;0.421 vs. 0.793±0.079&lt;/td&gt;
-  &lt;td&gt;Fail (all 4 tests)&lt;/td&gt;
+  &lt;td&gt;Fail&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Evidently's auto-generated regression tests failed in every single scenario, including the original test set because the &amp;quot;expected&amp;quot; range is derived from training-set performance, and the model performs meaningfully better on training data than on any held-out data (the train/test overfitting gap noted in Task 5). This means the pass/fail test outcome alone doesn't distinguish the original test set from the perturbed scenarios. All four &amp;quot;fail&amp;quot; identically. The &lt;strong&gt;magnitude&lt;/strong&gt; of the actual RMSE/MAE/R² values is what differentiates them, matching exactly what was found in Task 7's scoring comparison.&lt;/p&gt;
-&lt;h4 id="Discussion"&gt;Discussion&lt;a class="anchor-link" href="#Discussion"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Drift detection was precise. Each perturbed column was flagged exactly when introduced with no false positives elsewhere. Dataset-level drift stayed below Evidently's threshold throughout, since only a handful of the 29 columns were affected at once. Evidence that a small number of drifted features can matter more than the dataset-level summary suggests.&lt;/p&gt;
+&lt;p&gt;Auto-generated regression tests failed in every scenario, including the original, since &amp;quot;expected&amp;quot; is derived from training performance, and the model's train/test gap (Task 5) makes any held-out set look worse than training. Pass/fail alone doesn't distinguish scenarios; the magnitude of RMSE/R² is what differentiates them, matching Task 7.&lt;/p&gt;
+&lt;h4 id="Discussion"&gt;Discussion&lt;a class="anchor-link" href="#Discussion"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Drift detection was precise. Each perturbed column was flagged exactly when introduced, with no false positives. Dataset-level drift stayed below threshold throughout, showing a small number of drifted features can matter more than the dataset-level summary suggests.&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
@@ -11171,16 +11148,16 @@ https://fb.me/react-async-component-lifecycle-hooks`)}if(typeof e.getDerivedStat
 &lt;/div&gt;
 &lt;div class="jp-InputArea jp-Cell-inputArea"&gt;&lt;div class="jp-InputPrompt jp-InputArea-prompt"&gt;
 &lt;/div&gt;&lt;div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput " data-mime-type="text/markdown"&gt;
-&lt;h3 id="9.-Documentation-and-Professional-Practices"&gt;9. Documentation and Professional Practices&lt;a class="anchor-link" href="#9.-Documentation-and-Professional-Practices"&gt;&amp;#182;&lt;/a&gt;&lt;/h3&gt;&lt;h4 id="Project-structure"&gt;Project structure&lt;a class="anchor-link" href="#Project-structure"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Logic is split into single-purpose modules under &lt;code&gt;src/&lt;/code&gt; (preprocessing, model training, evaluation, monitoring, scenarios, scoring), imported into this notebook rather than embedded inline — keeping the notebook focused on results and interpretation while the pipeline stays reusable and reproducible.&lt;/p&gt;
+&lt;h3 id="9.-Documentation-and-Professional-Practices"&gt;9. Documentation and Professional Practices&lt;a class="anchor-link" href="#9.-Documentation-and-Professional-Practices"&gt;&amp;#182;&lt;/a&gt;&lt;/h3&gt;&lt;h4 id="Project-structure"&gt;Project structure&lt;a class="anchor-link" href="#Project-structure"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Logic is split into single-purpose modules under &lt;code&gt;src/&lt;/code&gt; (preprocessing, training, evaluation, monitoring, scenarios, scoring), imported into this notebook to keep it focused on results while the pipeline stays reusable.&lt;/p&gt;
 &lt;h4 id="Summary-of-results"&gt;Summary of results&lt;a class="anchor-link" href="#Summary-of-results"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Baseline model:&lt;/strong&gt; Random Forest Regressor, RMSE 19.64 / MAE 14.40 / R² 0.529 on the original test set, with a mild train/test performance gap (training RMSE ≈12.5) indicating some overfitting.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Scenario impact:&lt;/strong&gt; All three perturbation scenarios degraded performance; Scenario A+B (income + poverty) caused the largest drop, and A+B+C partially recovered — degradation was not strictly monotonic (Task 7).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Monitoring:&lt;/strong&gt; Evidently correctly detected drift in exactly the perturbed columns each time, with no false positives, though dataset-level drift stayed below its detection threshold throughout since only 1–3 of 29 columns were affected (Task 8).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Baseline model:&lt;/strong&gt; RMSE 19.64 / MAE 14.40 / R² 0.529, with a mild train/test gap indicating some overfitting.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scenario impact:&lt;/strong&gt; All three scenarios degraded performance; A+B caused the largest drop, A+B+C partially recovered, not strictly monotonic (Task 7).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Monitoring:&lt;/strong&gt; Evidently detected drift in exactly the perturbed columns with no false positives, though dataset-level drift stayed &amp;quot;not detected&amp;quot; since only 1–3 of 29 columns were affected (Task 8).&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h4 id="Operational-lessons-learned"&gt;Operational lessons learned&lt;a class="anchor-link" href="#Operational-lessons-learned"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;ul&gt;
-&lt;li&gt;Development started on Python 3.14, which required upgrading &lt;code&gt;numpy&lt;/code&gt; and &lt;code&gt;evidently&lt;/code&gt; past the assignment's originally pinned versions (&lt;code&gt;evidently==0.4.33&lt;/code&gt; doesn't support numpy 2.x/Python 3.14); the monitoring code was adapted to Evidently's current API accordingly.&lt;/li&gt;
-&lt;li&gt;Scenario perturbations were applied to raw, unscaled features (not standardized ones), since they're defined in real units — then passed through the same fitted imputer/scaler from training.&lt;/li&gt;
-&lt;li&gt;Dataset-level drift alone would have understated risk here: it stayed &amp;quot;not detected&amp;quot; even when 3 known-important features had drifted, since it only tracks the &lt;em&gt;share&lt;/em&gt; of columns affected, not their importance.&lt;/li&gt;
+&lt;li&gt;Python 3.14 required upgrading past the assignment's pinned &lt;code&gt;evidently&lt;/code&gt;/&lt;code&gt;numpy&lt;/code&gt; versions; monitoring code was adapted to Evidently's current API.&lt;/li&gt;
+&lt;li&gt;Perturbations were applied to raw, unscaled features (real units), then re-processed through the same fitted imputer/scaler.&lt;/li&gt;
+&lt;li&gt;Dataset-level drift alone would have understated risk: it missed the significance of 3 known-important drifted features since it only tracks column &lt;em&gt;share&lt;/em&gt;, not importance.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;/div&gt;
@@ -11194,17 +11171,17 @@ https://fb.me/react-async-component-lifecycle-hooks`)}if(typeof e.getDerivedStat
 &lt;div class="jp-InputArea jp-Cell-inputArea"&gt;&lt;div class="jp-InputPrompt jp-InputArea-prompt"&gt;
 &lt;/div&gt;&lt;div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput " data-mime-type="text/markdown"&gt;
 &lt;h2 id="Discussion-Questions"&gt;Discussion Questions&lt;a class="anchor-link" href="#Discussion-Questions"&gt;&amp;#182;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;How did each controlled input change affect model accuracy?&lt;/strong&gt;
-Every perturbation degraded performance relative to the original test set (RMSE 19.64, MAE 14.40, R² 0.529). Scenario A (income −40k) raised RMSE to 21.22 and dropped R² to 0.450. Adding the poverty perturbation (Scenario A+B) pushed RMSE to 22.21 and R² down to 0.397 — the largest drop of the three. Adding the household size perturbation on top (Scenario A+B+C) partially recovered performance, landing at RMSE 21.77 and R² 0.421.&lt;/p&gt;
+Every perturbation degraded performance relative to baseline (RMSE 19.64, R² 0.529). Scenario A raised RMSE to 21.22; adding poverty (A+B) pushed it to 22.21, the largest drop. Adding household size (A+B+C) partially recovered to RMSE 21.77.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Which scenario caused the largest change in prediction behavior?&lt;/strong&gt;
-Scenario A+B (income + poverty perturbed together), not the fully cumulative A+B+C scenario. Degradation was not strictly monotonic with the number of perturbed features — adding the household size shift on top of A+B slightly improved accuracy rather than worsening it further, suggesting &lt;code&gt;AvgHouseholdSize&lt;/code&gt; carries less predictive weight in the model than income or poverty.&lt;/p&gt;
+Scenario A+B, not the fully cumulative A+B+C. Degradation wasn't strictly monotonic. Adding the household size shift slightly improved accuracy, suggesting &lt;code&gt;AvgHouseholdSize&lt;/code&gt; carries less predictive weight than income or poverty.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Did Evidently detect the intended input changes? Why or why not?&lt;/strong&gt;
-Yes, in every scenario, with no false positives. &lt;code&gt;medIncome&lt;/code&gt; was flagged as drifted starting in Scenario A (drift score 3.39), &lt;code&gt;povertyPercent&lt;/code&gt; starting in Scenario A+B (score 3.18), and &lt;code&gt;AvgHouseholdSize&lt;/code&gt; starting in Scenario A+B+C (score 7.97) — each exactly where the assignment specification introduces it. No unperturbed column ever crossed Evidently's drift threshold (0.10, Wasserstein distance) in any scenario. Detection was clean because the perturbations were large relative to each feature's natural spread.&lt;/p&gt;
+Yes, in every scenario, with no false positives. Each column was flagged exactly where the assignment introduces it (&lt;code&gt;medIncome&lt;/code&gt; in A, &lt;code&gt;povertyPercent&lt;/code&gt; in A+B, &lt;code&gt;AvgHouseholdSize&lt;/code&gt; in A+B+C). Detection was clean because the perturbations were large relative to each feature's natural spread.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Did the model output distribution change even when accuracy did not change significantly?&lt;/strong&gt;
-Yes. Scenario A+B+C had slightly better accuracy than Scenario A+B, yet its &lt;code&gt;AvgHouseholdSize&lt;/code&gt; drift score (7.97) was the highest of any perturbed feature in any scenario, and Evidently's auto-generated regression tests failed identically across all three scenarios. This shows input drift and accuracy degradation are separate signals that don't always move together — a monitoring setup relying on accuracy alone would have understated how far out-of-distribution the A+B+C inputs actually were.&lt;/p&gt;
+Yes. A+B+C had slightly better accuracy than A+B, yet its &lt;code&gt;AvgHouseholdSize&lt;/code&gt; drift score (7.97) was the highest of any feature, and regression tests failed identically across all scenarios. Input drift and accuracy degradation are separate signals that don't always move together.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;What monitoring checks would you keep if deploying this model in production?&lt;/strong&gt;
-Both &lt;code&gt;DataDriftPreset&lt;/code&gt; (evaluated per-feature, not just as a dataset-level share) and &lt;code&gt;RegressionPreset&lt;/code&gt;, run together — this assignment demonstrated they can disagree in informative ways, and dataset-level drift alone (which stayed &amp;quot;not detected&amp;quot; throughout, since only 1–3 of 29 columns drifted at a time) would have missed the significance of drift concentrated in a small number of important features.&lt;/p&gt;
+Both &lt;code&gt;DataDriftPreset&lt;/code&gt; (per-feature) and &lt;code&gt;RegressionPreset&lt;/code&gt; together, dataset-level drift alone stayed &amp;quot;not detected&amp;quot; throughout, missing drift concentrated in a small number of important features.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;What additional safeguards would you add before using this model for real-world decisions?&lt;/strong&gt;
-A same-distribution (not training-data) reference set for performance tests — the training-data reference caused even the unperturbed original test set to fail all four auto-generated tests, due to the model's train/test performance gap, making it hard to distinguish a truly concerning result from normal train/test variance. I'd also add feature-importance-weighted drift alerting rather than a flat share-of-columns threshold, and investigate the model's overfitting (Task 5) before deployment, since it currently makes the production monitoring baseline unreliable.&lt;/p&gt;
+A same-distribution reference set for performance tests, since the training-data reference caused even the unperturbed test set to fail all tests due to the model's train/test gap. I'd also add importance-weighted drift alerting and investigate the overfitting itself before deployment.&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
@@ -11217,17 +11194,6 @@ A same-distribution (not training-data) reference set for performance tests — 
 &lt;div class="jp-InputArea jp-Cell-inputArea"&gt;&lt;div class="jp-InputPrompt jp-InputArea-prompt"&gt;
 &lt;/div&gt;&lt;div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput " data-mime-type="text/markdown"&gt;
 &lt;h6 id="Claude-Sonnet-5-Model-was-used-to-assist-in-this-assignment"&gt;Claude Sonnet 5 Model was used to assist in this assignment&lt;a class="anchor-link" href="#Claude-Sonnet-5-Model-was-used-to-assist-in-this-assignment"&gt;&amp;#182;&lt;/a&gt;&lt;/h6&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div id="cell-id=edb0ba6a" class="jp-Cell jp-MarkdownCell jp-Notebook-cell"&gt;
-&lt;div class="jp-Cell-inputWrapper"&gt;
-&lt;div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser"&gt;
-&lt;/div&gt;
-&lt;div class="jp-InputArea jp-Cell-inputArea"&gt;&lt;div class="jp-InputPrompt jp-InputArea-prompt"&gt;
-&lt;/div&gt;&lt;div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput " data-mime-type="text/markdown"&gt;
-
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
