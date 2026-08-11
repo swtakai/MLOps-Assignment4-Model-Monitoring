@@ -8340,7 +8340,7 @@ Rows with AvgHouseholdSize &lt; 1: 61
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Preprocessing is handled in the <em>preprocessing.py</em> script</p>
-<p>For handling invalid values: The corrections use the column median rather than dropping rows to preserve the sample size total. The median is used instead of the mean since both columns are riht skewed by outliers.</p>
+<p>For handling invalid values: The corrections use the column median rather than dropping rows to preserve the sample size total. The median is used instead of the mean since both columns are right skewed by outliers.</p>
 </div>
 </div>
 </div>
@@ -11155,7 +11155,6 @@ https://fb.me/react-async-component-lifecycle-hooks`)}if(typeof e.getDerivedStat
 &lt;li&gt;&lt;strong&gt;Monitoring:&lt;/strong&gt; Evidently detected drift in exactly the perturbed columns with no false positives, though dataset-level drift stayed &amp;quot;not detected&amp;quot; since only 1–3 of 29 columns were affected (Task 8).&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h4 id="Operational-lessons-learned"&gt;Operational lessons learned&lt;a class="anchor-link" href="#Operational-lessons-learned"&gt;&amp;#182;&lt;/a&gt;&lt;/h4&gt;&lt;ul&gt;
-&lt;li&gt;Python 3.14 required upgrading past the assignment's pinned &lt;code&gt;evidently&lt;/code&gt;/&lt;code&gt;numpy&lt;/code&gt; versions; monitoring code was adapted to Evidently's current API.&lt;/li&gt;
 &lt;li&gt;Perturbations were applied to raw, unscaled features (real units), then re-processed through the same fitted imputer/scaler.&lt;/li&gt;
 &lt;li&gt;Dataset-level drift alone would have understated risk: it missed the significance of 3 known-important drifted features since it only tracks column &lt;em&gt;share&lt;/em&gt;, not importance.&lt;/li&gt;
 &lt;/ul&gt;
